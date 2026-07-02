@@ -1,8 +1,10 @@
-# Day 09 - FastAPI AWS Utility Setup
+# FastAPI AWS Utility Setup
+
+> This repository contains a FastAPI AWS utility and is published on the `main` branch.
 
 ## Project Overview
 
-This folder contains a small FastAPI application that exposes AWS usage information through HTTP endpoints.
+This repository contains a small FastAPI application that exposes AWS usage information through HTTP endpoints.
 
 Key files:
 - `main.py` - starts the FastAPI app using Uvicorn
@@ -28,7 +30,8 @@ Key files:
 1. Install dependencies
 
 ```bash
-cd python-for-devops/day-09
+git clone https://github.com/aryan-ramteke/python-fastapi-app.git
+cd python-fastapi-app
 pip install -r requirements.txt
 ```
 
