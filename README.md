@@ -4,20 +4,25 @@
 
 ## Project Overview
 
-This repository contains a small FastAPI application that exposes AWS usage information through HTTP endpoints.
+This repository contains a small FastAPI application that exposes AWS usage and system health information through HTTP endpoints.
 
 Key files:
 - `main.py` - starts the FastAPI app using Uvicorn
 - `app/api.py` - defines the FastAPI application and includes routers
+- `routes/metrics.py` - defines the `/health` endpoint
 - `routes/aws_usage.py` - defines the `/aws_usage` endpoint
+- `services/metric_service.py` - uses `psutil` to collect system metrics
 - `services/aws_usage.py` - uses `boto3` to connect to AWS and list S3 buckets and EC2 instances
 - `requirements.txt` - Python dependencies
 
 ## What this app does
 
 - Starts a FastAPI service on `http://127.0.0.1:8000`
-- Exposes `/aws_usage` to return AWS resource summary
-- Uses `boto3` to authenticate and talk to AWS services
+- Exposes `/` - hello endpoint for testing
+- Exposes `/health` - returns system metrics (CPU, disk, RAM utilization)
+- Exposes `/aws_usage` - returns AWS resource summary (S3 buckets, EC2 instances)
+- Uses `boto3` to authenticate and interact with AWS services
+- Uses `psutil` to monitor system health metrics
 
 ## Prerequisites
 
@@ -86,17 +91,25 @@ Then open:
 - `http://127.0.0.1:8000/docs` for Swagger UI interactive API docs
 - `http://127.0.0.1:8000/redoc` for ReDoc API documentation
 
-## Test the AWS endpoint
+## Test the endpoints
 
 Use a browser or `curl`:
 
 ```bash
+# Test hello endpoint
+curl http://127.0.0.1:8000/
+
+# Test health endpoint (system metrics)
+curl http://127.0.0.1:8000/health
+
+# Test AWS usage endpoint
 curl http://127.0.0.1:8000/aws_usage
 ```
 
-Expected response:
-- JSON containing `Buckets` and `instances`
-- This data is returned from your configured AWS account
+Expected responses:
+- `/` - Simple hello message
+- `/health` - JSON containing CPU, disk, and RAM utilization with health status
+- `/aws_usage` - JSON containing S3 buckets and EC2 instances from your AWS account
 
 ## How AWS credentials are used
 
